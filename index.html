@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>قره‌داغ؛ قلب تپنده آذربایجان</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --green:#0b3d2e; --green2:#15803d; --green-light:#a7f3d0; --green-soft:#d1fae5;
+  --red:#b91c1c; --red-light:#fca5a5; --red-soft:#fecaca;
+  --gold:#fbbf24; --bg1:#062e21; --bg2:#0b3d2e; --bg3:#3f0a0a;
+  --card:rgba(255,255,255,0.08); --card2:rgba(255,255,255,0.12);
+  --text:#fff; --text-dim:#cbd5e1;
+  --radius:18px; --radius-sm:12px;
+}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn','Segoe UI',Tahoma,sans-serif;
+  background:linear-gradient(135deg,var(--bg1) 0%,var(--bg2) 50%,var(--bg3) 100%);
+  color:var(--text);min-height:100vh;overflow-x:hidden;line-height:1.8;
+  position:relative;
+}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:rgba(0,0,0,.3)}
+::-webkit-scrollbar-thumb{background:var(--green-light);border-radius:3px}
+
+/* BG SLIDESHOW */
+.bg-slideshow{position:fixed;inset:0;z-index:0;overflow:hidden}
+.bg-slide{position:absolute;inset:0;background-size:cover;background-position:center;
+  opacity:0;transition:opacity 2s ease-in-out;filter:brightness(.35) saturate(1.1)}
+.bg-slide.active{opacity:1}
+.bg-overlay{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(135deg,
+    rgba(11,61,46,.8) 0%,rgba(185,28,28,.5) 50%,rgba(11,61,46,.85) 100%)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes flyHeart{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-400px) scale(1.6);opacity:0}}
+@keyframes confetti{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+#app{max-width:900px;margin:0 auto;padding:12px;min-height:100vh;position:relative;z-index:2}
+.screen{display:none;animation:fadeUp .5s ease}
+.screen.active{display:block}
+
+/* TOPBAR */
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(6,46,33,.85);backdrop-filter:blur(12px);
+  border-radius:var(--radius);padding:10px 16px;margin-bottom:16px;
+  border:1px solid rgba(167,243,208,.25);position:sticky;top:8px;z-index:100;
+}
+.topbar .title{font-size:.95rem;font-weight:700;color:var(--green-light)}
+.stats{display:flex;gap:12px;align-items:center;font-size:.85rem}
+.stat-item{display:flex;align-items:center;gap:4px}
+.stat-item .val{font-weight:700;color:var(--red-light)}
+.icon-btn{
+  background:rgba(167,243,208,.15);border:1px solid rgba(167,243,208,.3);
+  border-radius:50%;width:38px;height:38px;display:flex;align-items:center;
+  justify-content:center;cursor:pointer;font-size:1.1rem;transition:.2s;color:var(--text);
+}
+.icon-btn:hover{background:rgba(252,165,165,.3);transform:scale(1.08)}
+.icon-btn:active{transform:scale(.95)}
+
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 28px;border:none;border-radius:var(--radius);
+  font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;
+  transition:all .25s ease;position:relative;overflow:hidden;
+  text-decoration:none;color:var(--text);user-select:none;min-height:52px;
+}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:linear-gradient(135deg,var(--green2),var(--red));box-shadow:0 4px 20px rgba(185,28,28,.4)}
+.btn-primary:hover{box-shadow:0 6px 30px rgba(252,165,165,.6);transform:translateY(-2px)}
+.btn-accent{background:linear-gradient(135deg,#14b8a6,#0891b2)}
+.btn-warn{background:linear-gradient(135deg,#fbbf24,#f97316);color:#1a1a1a}
+.btn-outline{background:transparent;border:2px solid var(--green-light);color:var(--green-light)}
+.btn-outline:hover{background:rgba(167,243,208,.15)}
+.btn-sm{padding:10px 18px;font-size:.85rem;min-height:42px}
+.btn-lg{padding:18px 36px;font-size:1.15rem;min-height:58px;border-radius:22px}
+.btn-block{display:flex;width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* START SCREEN */
+.start-hero{text-align:center;padding:30px 10px 20px}
+.hero-icon{font-size:5rem;margin-bottom:10px;display:block;animation:float 3s ease-in-out infinite}
+.hero-title{
+  font-size:2rem;font-weight:900;
+  background:linear-gradient(135deg,#a7f3d0,#fca5a5,#a7f3d0);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;margin-bottom:8px;line-height:1.4;
+}
+.hero-sub{color:var(--text-dim);font-size:.95rem;margin-bottom:24px;max-width:500px;margin-inline:auto}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;max-width:600px;margin:0 auto}
+.menu-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.12));
+  border:1px solid rgba(167,243,208,.2);border-radius:var(--radius);
+  padding:20px 14px;text-align:center;cursor:pointer;transition:.3s;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  min-height:120px;justify-content:center;backdrop-filter:blur(10px);
+}
+.menu-card:hover{border-color:var(--red-light);transform:translateY(-4px);box-shadow:0 8px 30px rgba(252,165,165,.3)}
+.menu-card:active{transform:scale(.97)}
+.mc-icon{font-size:2rem}
+.mc-label{font-size:.9rem;font-weight:700}
+.mc-desc{font-size:.72rem;color:var(--text-dim)}
+
+/* LOGIN INPUT */
+.input-group{margin:18px 0;text-align:center}
+.input-group label{display:block;margin-bottom:10px;color:var(--green-light);font-size:1rem}
+.input-group input{
+  width:100%;max-width:400px;margin:0 auto;display:block;
+  padding:14px 18px;border-radius:14px;
+  border:2px solid rgba(167,243,208,.4);
+  background:rgba(255,255,255,.1);color:#fff;font-size:1rem;
+  text-align:center;outline:none;transition:.3s;font-family:inherit;
+}
+.input-group input::placeholder{color:rgba(255,255,255,.5)}
+.input-group input:focus{border-color:var(--red-light);box-shadow:0 0 20px rgba(252,165,165,.5)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
+.modal-overlay.show{display:flex;animation:fadeIn .3s}
+.modal{
+  background:linear-gradient(145deg,#0b3d2e,#3f0a0a);
+  border:1px solid rgba(167,243,208,.3);border-radius:var(--radius);
+  padding:28px 24px;max-width:520px;width:100%;animation:pop .4s ease;
+  max-height:85vh;overflow-y:auto;
+}
+.modal h3{font-size:1.15rem;margin-bottom:12px;color:var(--green-light)}
+.modal p{color:var(--text-dim);font-size:.9rem;margin-bottom:16px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+/* LESSON */
+.lesson-header{
+  background:linear-gradient(135deg,rgba(21,128,61,.4),rgba(185,28,28,.25));
+  border-radius:var(--radius);padding:20px;margin-bottom:16px;
+  border:1px solid rgba(167,243,208,.3);text-align:center;
+}
+.lesson-header h2{font-size:1.3rem;color:var(--green-light);margin-bottom:6px}
+.lesson-header p{font-size:.85rem;color:var(--text-dim)}
+.content-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.12));
+  border:1px solid rgba(167,243,208,.15);border-radius:var(--radius);
+  padding:20px;margin-bottom:14px;backdrop-filter:blur(10px);
+}
+.content-card h3{font-size:1rem;color:var(--red-light);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.content-card p,.content-card li{font-size:.9rem;color:var(--text-dim);line-height:2}
+.content-card ul{padding-right:20px;margin:8px 0}
+.content-card li{margin-bottom:6px}
+
+/* IMAGE CARD (FULL) */
+.image-card{
+  text-align:center;margin:14px 0;
+  background:rgba(0,0,0,.35);border-radius:14px;padding:10px;
+  border:2px solid rgba(167,243,208,.35);
+}
+.image-card img{
+  width:100%;max-height:380px;object-fit:contain;
+  border-radius:10px;display:block;margin:0 auto;
+}
+.image-card p{margin-top:8px;font-size:.85rem;color:var(--red-light);font-weight:700}
+
+/* QUESTION */
+.q-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;
+  font-size:.8rem;color:var(--text-dim);padding:8px 12px;background:rgba(0,0,0,.3);
+  border-radius:10px;border:1px solid rgba(167,243,208,.2)}
+.q-text{font-size:1.05rem;font-weight:700;margin-bottom:16px;line-height:1.8}
+.options{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.option{
+  background:rgba(255,255,255,.08);border:2px solid rgba(167,243,208,.25);
+  border-radius:var(--radius-sm);padding:14px 16px;cursor:pointer;
+  transition:.2s;font-size:.9rem;display:flex;align-items:center;gap:10px;
+  min-height:50px;line-height:1.6;color:#fff;font-family:inherit;
+}
+.option:hover{border-color:var(--green-light);background:rgba(167,243,208,.15)}
+.option:active{transform:scale(.98)}
+.option.correct{border-color:#22c55e;background:rgba(34,197,94,.3)}
+.option.wrong{border-color:#dc2626;background:rgba(220,38,38,.3)}
+.option.disabled{pointer-events:none;opacity:.7}
+.option .opt-letter{
+  width:30px;height:30px;border-radius:50%;background:rgba(167,243,208,.25);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0;
+}
+.feedback-box{
+  border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:14px;
+  font-size:.88rem;line-height:1.8;animation:pop .3s;
+}
+.feedback-box.correct{background:rgba(34,197,94,.2);border:1px solid rgba(34,197,94,.5);color:#86efac}
+.feedback-box.wrong{background:rgba(220,38,38,.2);border:1px solid rgba(220,38,38,.5);color:#fecaca}
+.feedback-box.info{background:rgba(167,243,208,.15);border:1px solid rgba(167,243,208,.4);color:var(--green-light)}
+
+/* PROGRESS */
+.progress-track{height:8px;background:rgba(167,243,208,.2);border-radius:4px;overflow:hidden;margin:8px 0 16px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green-light),var(--red-light));border-radius:4px;transition:width .5s ease}
+
+/* STORY */
+.story-text{
+  background:rgba(21,128,61,.15);border-right:4px solid var(--green-light);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  padding:16px;font-size:.92rem;line-height:2;margin-bottom:16px;
+  color:var(--text);
+}
+
+/* MAP */
+.city-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.city-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.12));
+  border:1px solid rgba(167,243,208,.2);border-radius:var(--radius);
+  padding:18px 12px;text-align:center;cursor:pointer;transition:.3s;
+  position:relative;overflow:hidden;
+}
+.city-card:hover{border-color:var(--red-light);transform:translateY(-3px);box-shadow:0 8px 25px rgba(252,165,165,.3)}
+.city-card.locked{opacity:.4;cursor:not-allowed}
+.city-card.locked::after{content:'🔒';position:absolute;top:8px;left:8px;font-size:1.2rem}
+.city-card .cc-icon{font-size:2.2rem;margin-bottom:6px;display:block}
+.city-card .cc-name{font-size:.85rem;font-weight:700}
+.city-card .cc-stars{font-size:.75rem;color:var(--gold);margin-top:4px}
+.city-card .cc-status{font-size:.68rem;color:var(--text-dim)}
+
+/* DASHBOARD */
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}
+.dash-card{
+  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.12));
+  border:1px solid rgba(167,243,208,.2);border-radius:var(--radius-sm);
+  padding:16px 12px;text-align:center;
+}
+.dash-card .dc-val{font-size:1.6rem;font-weight:900;color:var(--red-light)}
+.dash-card .dc-label{font-size:.72rem;color:var(--text-dim);margin-top:4px}
+
+/* BADGES */
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px}
+.badge-item{
+  background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.12));
+  border:1px solid rgba(167,243,208,.2);border-radius:var(--radius-sm);
+  padding:14px 8px;text-align:center;transition:.3s;
+}
+.badge-item.earned{border-color:var(--gold);background:linear-gradient(145deg,rgba(251,191,36,.15),rgba(251,191,36,.05))}
+.badge-item.locked{opacity:.35}
+.badge-item .bi-icon{font-size:1.8rem;display:block;margin-bottom:4px}
+.badge-item .bi-name{font-size:.7rem;font-weight:700}
+
+/* NOTEBOOK */
+.notebook-field{margin-bottom:14px}
+.notebook-field label{display:block;font-size:.88rem;font-weight:700;margin-bottom:6px;color:var(--red-light)}
+.notebook-field textarea{
+  width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(167,243,208,.3);
+  border-radius:var(--radius-sm);padding:12px;color:var(--text);
+  font-family:inherit;font-size:.88rem;line-height:1.8;resize:vertical;
+  min-height:80px;direction:rtl;
+}
+.notebook-field textarea:focus{outline:none;border-color:var(--green-light);box-shadow:0 0 0 3px rgba(167,243,208,.2)}
+
+/* RESULT */
+.result-circle{
+  width:150px;height:150px;border-radius:50%;margin:0 auto 16px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:conic-gradient(var(--green-light) var(--pct,0%), rgba(167,243,208,.15) 0%);
+  position:relative;
+}
+.result-circle::before{content:'';position:absolute;inset:10px;border-radius:50%;background:var(--bg2)}
+.result-circle .rc-val{font-size:1.9rem;font-weight:900;color:var(--red-light);position:relative;z-index:1}
+.result-circle .rc-label{font-size:.75rem;color:var(--text-dim);position:relative;z-index:1}
+
+/* TOAST */
+#toast{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);
+  background:linear-gradient(135deg,var(--green2),var(--red));
+  color:#fff;padding:12px 24px;border-radius:var(--radius);
+  font-size:.88rem;font-weight:700;z-index:2000;transition:.4s;
+  box-shadow:0 8px 30px rgba(185,28,28,.5);max-width:90vw;text-align:center;
+}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+/* HEART & CONFETTI */
+.heart{position:fixed;font-size:28px;pointer-events:none;z-index:1500;animation:flyHeart 2s ease-out forwards}
+.confetti-piece{position:fixed;width:10px;height:10px;z-index:1400;pointer-events:none;animation:confetti 2.5s ease-out forwards}
+
+/* MATCHING */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:15px 0}
+.match-col{display:flex;flex-direction:column;gap:10px}
+.match-item{
+  padding:10px;border-radius:12px;background:rgba(255,255,255,.08);
+  border:2px solid rgba(167,243,208,.3);cursor:pointer;text-align:center;
+  font-size:.85rem;transition:.2s;
+}
+.match-item img{width:100%;height:80px;object-fit:cover;border-radius:8px;margin-bottom:5px}
+.match-item.selected{border-color:var(--red-light);background:rgba(252,165,165,.3)}
+.match-item.matched{border-color:#22c55e;background:rgba(34,197,94,.3);cursor:default}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  html{font-size:14px}
+  #app{padding:8px}
+  .hero-title{font-size:1.5rem}
+  .menu-grid{grid-template-columns:repeat(2,1fr);gap:8px}
+  .menu-card{padding:14px 10px;min-height:105px}
+  .topbar{padding:8px 12px;border-radius:12px}
+  .stats{font-size:.72rem;gap:8px}
+  .btn{padding:12px 20px;font-size:.9rem}
+  .btn-lg{padding:14px 28px;font-size:1rem}
+  .modal{padding:20px 16px}
+  .city-grid{grid-template-columns:repeat(2,1fr)}
+  .dash-grid{grid-template-columns:repeat(2,1fr)}
+  .match-item img{height:65px}
+  /* اصلاح ارتفاع تصویر در موبایل */
+  .image-card img{max-height:300px}
+}
+
+.shake{animation:shake .4s ease-in-out}
+</style>
+</head>
+<body>
+
+<!-- BG SLIDESHOW -->
+<div class="bg-slideshow" id="bgSlideshow">
+  <div class="bg-slide active" style="background-image:url('https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/532ee2f9-ba1c-49ec-8c72-5a4aaa5be0d1.jpg')"></div>
+  <div class="bg-slide" style="background-image:url('https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/ea26fd7f-df3a-43dc-9975-8f70df3bfc22.jpg')"></div>
+  <div class="bg-slide" style="background-image:url('https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/1b568b64-1108-4988-8db6-0f39fc322549.jpg')"></div>
+  <div class="bg-slide" style="background-image:url('https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/0b5778a7-0ad4-4c67-9382-174aa300dbc4.jpg')"></div>
+  <div class="bg-slide" style="background-image:url('https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/55ea9b5d-53e4-485b-8f60-cf16f2f9dfdc.jpg')"></div>
+  <div class="bg-slide" style="background-image:url('https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/e8e65fc7-57f8-40ff-ba69-87035a34ae9f.jpg')"></div>
+  <div class="bg-slide" style="background-image:url('https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/f2c9ed3d-22d2-45a9-b5b8-8311c53205b1.jpg')"></div>
+  <div class="bg-slide" style="background-image:url('https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/c42573d6-5f0e-4339-8862-673c23b6f26e.jpg')"></div>
+</div>
+<div class="bg-overlay"></div>
+
+<div id="app">
+
+<!-- TOPBAR -->
+<div class="topbar" id="topbar" style="display:none">
+  <div class="title" id="topTitle">قره‌داغ؛ قلب تپنده آذربایجان</div>
+  <div class="stats">
+    <div class="stat-item">⭐ <span class="val" id="statStars">0</span></div>
+    <div class="stat-item">🏆 <span class="val" id="statScore">0</span></div>
+    <div class="stat-item">🏅 <span class="val" id="statBadges">0</span></div>
+    <button class="icon-btn" onclick="toggleSound()" id="btnSound" title="صدا">🔊</button>
+    <button class="icon-btn" onclick="goHome()" title="خانه">🏠</button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="screen active" id="screen-login">
+  <div class="start-hero">
+    <span class="hero-icon">🏔️</span>
+    <h1 class="hero-title">قره‌داغ؛ قلب تپنده آذربایجان</h1>
+    <p class="hero-sub">سفری در تاریخ، فرهنگ، طبیعت و افتخارات شهرستان اهر<br>ویژه دانش‌آموزان عزیز</p>
+  </div>
+  <div class="input-group">
+    <label>نام خود را وارد کنید</label>
+    <input type="text" id="playerName" placeholder="مثلاً: علی" maxlength="20" autocomplete="off">
+  </div>
+  <div style="text-align:center;margin-top:20px">
+    <button class="btn btn-primary btn-lg" onclick="enterGame()">🚀 ورود به بازی</button>
+  </div>
+</div>
+
+<!-- START -->
+<div class="screen" id="screen-start">
+  <div class="start-hero">
+    <span class="hero-icon">🦸</span>
+    <h1 class="hero-title" id="welcomeName">خوش آمدی!</h1>
+    <p class="hero-sub">ماجراجویی در قره‌داغ<br>آموزش و بازی تعاملی</p>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card" onclick="showAbout()">
+      <span class="mc-icon">📖</span>
+      <span class="mc-label">درباره اهر</span>
+      <span class="mc-desc">آشنایی با قره‌داغ</span>
+    </div>
+    <div class="menu-card" onclick="startCity()">
+      <span class="mc-icon">🗺️</span>
+      <span class="mc-label">نقشه اهر</span>
+      <span class="mc-desc">۱۰ مرحله گردشگری</span>
+    </div>
+    <div class="menu-card" onclick="startProductsLesson()">
+      <span class="mc-icon">🍯</span>
+      <span class="mc-label">محصولات و سوغات</span>
+      <span class="mc-desc">عسل، نان، صنایع دستی</span>
+    </div>
+    <div class="menu-card" onclick="startHeroesLesson()">
+      <span class="mc-icon">🎖️</span>
+      <span class="mc-label">شهدا و افتخارات</span>
+      <span class="mc-desc">یادمان شهدای اهر</span>
+    </div>
+    <div class="menu-card" onclick="startFinalExam()">
+      <span class="mc-icon">📝</span>
+      <span class="mc-label">آزمون نهایی</span>
+      <span class="mc-desc">۲۰ سوال ترکیبی</span>
+    </div>
+    <div class="menu-card" onclick="startNotebook()">
+      <span class="mc-icon">📓</span>
+      <span class="mc-label">دفتر من</span>
+      <span class="mc-desc">یادداشت‌های سفر</span>
+    </div>
+    <div class="menu-card" onclick="startDashboard()">
+      <span class="mc-icon">📊</span>
+      <span class="mc-label">گزارش پیشرفت</span>
+      <span class="mc-desc">نشان‌ها و امتیازها</span>
+    </div>
+    <div class="menu-card" onclick="showGuide()">
+      <span class="mc-icon">❓</span>
+      <span class="mc-label">راهنما</span>
+      <span class="mc-desc">قوانین بازی</span>
+    </div>
+  </div>
+</div>
+
+<!-- SCREENS -->
+<div class="screen" id="screen-lesson"><div id="lessonContent"></div></div>
+<div class="screen" id="screen-quiz"><div id="quizContent"></div></div>
+<div class="screen" id="screen-city">
+  <div class="lesson-header">
+    <h2>🗺️ نقشه گردشگری اهر</h2>
+    <p>یک مکان را انتخاب کن و چالش آن را حل کن</p>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="cityProgress" style="width:0%"></div></div>
+  <div class="city-grid" id="cityGrid"></div>
+</div>
+<div class="screen" id="screen-final"><div id="finalContent"></div></div>
+<div class="screen" id="screen-notebook">
+  <div class="lesson-header">
+    <h2>📓 دفتر سفر من</h2>
+    <p>یادداشت‌هایت را بنویس و ذخیره کن (فقط در همین مرورگر)</p>
+  </div>
+  <div class="content-card" id="notebookFields"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn btn-primary" onclick="saveNotebook()">💾 ذخیره</button>
+    <button class="btn btn-outline btn-sm" onclick="clearNotebook()">🗑️ پاک کردن</button>
+    <button class="btn btn-accent btn-sm" onclick="window.print()">🖨️ چاپ</button>
+  </div>
+</div>
+<div class="screen" id="screen-dashboard"><div id="dashboardContent"></div></div>
+<div class="screen" id="screen-result"><div id="resultContent"></div></div>
+
+<!-- MODAL & TOAST -->
+<div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalBox"></div></div>
+<div id="toast"></div>
+
+</div>
+
+<script>
+/* IMAGES */
+const IMG = {
+  sheikh:     "https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/532ee2f9-ba1c-49ec-8c72-5a4aaa5be0d1.jpg",
+  house:      "https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/ea26fd7f-df3a-43dc-9975-8f70df3bfc22.jpg",
+  ghasemKhan: "https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/5df43c40-e859-4fd3-8699-bd7c79d3ef89.jpg", /* تصویر قاسم خان */
+  farhadi:    "https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/5116c1bf-8af3-4782-be92-4c6858ecba17.jpg",
+  shohada:    "https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/f0b03dbc-bf24-4a2f-a976-637ef79b336e.jpg", 
+  handicraft: "https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/0b5778a7-0ad4-4c67-9382-174aa300dbc4.jpg",
+  souvenir1:  "https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/80724521-fea1-49c9-bd2c-fa5e647715e6.jpg",
+  souvenir2:  "https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/55ea9b5d-53e4-485b-8f60-cf16f2f9dfdc.jpg",
+  caravansarai:"https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/1b568b64-1108-4988-8db6-0f39fc322549.jpg",
+  sattar:     "https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/e8e65fc7-57f8-40ff-ba69-87035a34ae9f.jpg",
+  forest:     "https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/f2c9ed3d-22d2-45a9-b5b8-8311c53205b1.jpg",
+  dam:        "https://i.supaimg.com/b9c8f63a-e6ff-4530-9a25-f5a63c98fa52/c42573d6-5f0e-4339-8862-673c23b6f26e.jpg"
+};
+
+/* STATE */
+let S = {
+  playerName:"", score:0, stars:0, badges:[], soundOn:true,
+  productsDone:false, heroesDone:false,
+  cityProgress:0, cityStages:{},
+  finalDone:false, finalScore:0,
+  quizAnswered:{}, answeredQuestions:[]
+};
+
+function saveState(){ try{ localStorage.setItem('qaradagh_v1', JSON.stringify(S)); }catch(e){} }
+function loadState(){
+  try{
+    const d = localStorage.getItem('qaradagh_v1');
+    if(d){ const p=JSON.parse(d); if(p && typeof p==='object') Object.assign(S,p); }
+  }catch(e){}
+  updateTopBar();
+}
+function updateTopBar(){
+  document.getElementById('statStars').textContent = S.stars;
+  document.getElementById('statScore').textContent = S.score;
+  document.getElementById('statBadges').textContent = S.badges.length;
+  document.getElementById('btnSound').textContent = S.soundOn ? '🔊' : '🔇';
+}
+function toggleSound(){ S.soundOn=!S.soundOn; updateTopBar(); saveState(); }
+
+/* NAVIGATION */
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const el = document.getElementById('screen-'+id);
+  if(el) el.classList.add('active');
+  const topbar = document.getElementById('topbar');
+  if(id==='login'){ topbar.style.display='none'; }
+  else{ topbar.style.display='flex'; }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function goHome(){ showScreen('start'); updateTopBar(); }
+
+function enterGame(){
+  const name = document.getElementById('playerName').value.trim();
+  if(!name){
+    document.getElementById('playerName').classList.add('shake');
+    setTimeout(()=>document.getElementById('playerName').classList.remove('shake'),500);
+    return;
+  }
+  S.playerName = name;
+  document.getElementById('welcomeName').textContent = 'خوش آمدی ' + name + '!';
+  saveState();
+  showScreen('start');
+  hearts(20);
+}
+
+/* HELPERS */
+function hearts(count=12){
+  for(let i=0;i<count;i++){
+    setTimeout(()=>{
+      const h=document.createElement('div');
+      h.className='heart';
+      h.textContent=['❤️','💖','💗','💕','🌹','💚'][Math.floor(Math.random()*6)];
+      h.style.left=Math.random()*100+'vw';
+      h.style.bottom='0';
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),2000);
+    },i*70);
+  }
+}
+function fireConfetti(){
+  const colors=['#a7f3d0','#fca5a5','#fbbf24','#14b8a6','#b91c1c','#22c55e'];
+  for(let i=0;i<30;i++){
+    const p=document.createElement('div');
+    p.className='confetti-piece';
+    p.style.left=Math.random()*100+'%';
+    p.style.top='-20px';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDelay=Math.random()*0.5+'s';
+    p.style.width=(6+Math.random()*8)+'px';
+    p.style.height=(6+Math.random()*8)+'px';
+    p.style.borderRadius=Math.random()>0.5?'50%':'2px';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),3000);
+  }
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout=setTimeout(()=>t.classList.remove('show'),2500);
+}
+function showModal(html){
+  document.getElementById('modalBox').innerHTML=html;
+  document.getElementById('modalOverlay').classList.add('show');
+}
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('show'); }
+document.getElementById('modalOverlay').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+/* SOUND */
+let audioCtx=null;
+function initAudio(){ if(!audioCtx){ try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){} } }
+function playTone(freq,dur,type){
+  if(!S.soundOn)return;
+  initAudio(); if(!audioCtx)return;
+  try{
+    const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.type=type||'sine';o.frequency.value=freq;
+    g.gain.setValueAtTime(.15,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
+    o.connect(g);g.connect(audioCtx.destination);
+    o.start();o.stop(audioCtx.currentTime+dur);
+  }catch(e){}
+}
+function sfxCorrect(){ playTone(523,.15);setTimeout(()=>playTone(659,.15),120);setTimeout(()=>playTone(784,.25),240); }
+function sfxWrong(){ playTone(300,.2,'sawtooth');setTimeout(()=>playTone(250,.3,'sawtooth'),180); }
+function sfxStar(){ playTone(880,.1);setTimeout(()=>playTone(1100,.15),100); }
+function sfxBadge(){ playTone(523,.12);setTimeout(()=>playTone(659,.12),100);setTimeout(()=>playTone(784,.12),200);setTimeout(()=>playTone(1047,.3),300); }
+
+/* SCORING & BADGES */
+function addScore(pts,qKey){
+  if(qKey && S.quizAnswered[qKey])return;
+  if(qKey) S.quizAnswered[qKey]=true;
+  S.score+=pts;
+  if(pts>=10){ S.stars+=1; sfxStar(); }
+  updateTopBar(); saveState();
+}
+function checkBadge(id,title,desc){
+  if(S.badges.includes(id))return;
+  S.badges.push(id); saveState(); updateTopBar(); sfxBadge();
+  showModal(`<h3>🏅 نشان جدید!</h3>
+    <div style="text-align:center;font-size:3rem;margin:10px 0">🏅</div>
+    <p style="text-align:center;font-weight:700;color:var(--gold)">${title}</p>
+    <p style="text-align:center;font-size:.85rem">${desc}</p>
+    <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">عالی!</button></div>`);
+  fireConfetti();
+}
+
+/* ABOUT & GUIDE */
+function showAbout(){
+  showModal(`<h3>🏔️ درباره اهر (قره‌داغ)</h3>
+    <div class="image-card"><img src="${IMG.sheikh}" alt="مقبره شیخ شهاب‌الدین"><p>مقبره شیخ شهاب‌الدین اهری</p></div>
+    <p style="line-height:2;text-align:justify">
+      <b>اهر</b> یکی از شهرستان‌های استان آذربایجان شرقی است که به دلیل قرار گرفتن در منطقه کوهستانی
+      <b>قره‌داغ</b>، به «قلب تپنده آذربایجان» شهرت دارد.
+    </p>
+    <p style="line-height:2;text-align:justify">
+      این شهر تاریخی، زادگاه عارف بزرگ <b>شیخ شهاب‌الدین اهری</b> و <b>قاسم‌خان اهری</b> است.
+      <b>ستارخان</b> و <b>باقرخان</b> از سرداران ملی مشروطه نیز از این خطه برخاسته‌اند.
+    </p>
+    <p style="line-height:2;text-align:justify">
+      <b>کاروانسرای گویجه بل</b>، <b>جنگل فندقلو</b>، صنایع دستی نفیس همچون <b>گلیم، فرش و جاجیم</b>،
+      و سوغات خوشمزه، اهر را به نگینی در آذربایجان تبدیل کرده است.
+    </p>
+    <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">متوجه شدم</button></div>`);
+}
+function showGuide(){
+  showModal(`<h3>❓ راهنمای بازی</h3>
+    <div style="font-size:.88rem;line-height:2;color:var(--text-dim)">
+      <p><strong>امتیازدهی:</strong></p>
+      <ul style="padding-right:16px">
+        <li>پاسخ صحیح: ۱۰ تا ۲۵ امتیاز</li>
+        <li>هر پاسخ صحیح ۱۰+ : ۱ ستاره</li>
+        <li>تکمیل هر مرحله: نشان</li>
+        <li>افکت قلب در پاسخ صحیح 💖</li>
+      </ul>
+      <p><strong>نشان‌ها:</strong></p>
+      <ul style="padding-right:16px">
+        <li>🚀 شروع سفر</li>
+        <li>🍯 استاد سوغات</li>
+        <li>🎖️ پاسدار یاد شهدا</li>
+        <li>🗺️ گردشگر کامل</li>
+        <li>🏆 قهرمان قره‌داغ</li>
+      </ul>
+    </div>
+    <div class="modal-actions"><button class="btn btn-primary" onclick="closeModal()">فهمیدم</button></div>`);
+}
+
+/* BG SLIDESHOW */
+let slideIdx=0;
+const slides=document.querySelectorAll('.bg-slide');
+setInterval(()=>{
+  slides[slideIdx].classList.remove('active');
+  slideIdx=(slideIdx+1)%slides.length;
+  slides[slideIdx].classList.add('active');
+},5000);
+
+/* PRODUCTS LESSON */
+function startProductsLesson(){
+  const screen=document.getElementById('screen-lesson');
+  screen.querySelector('#lessonContent').innerHTML=`
+    <div class="lesson-header">
+      <h2>🍯 محصولات و سوغات اهر</h2>
+      <p>آشنایی با نعمت‌های قره‌داغ</p>
+    </div>
+    <div class="content-card">
+      <h3>🍯 عسل طبیعی ارسباران</h3>
+      <p>عسل اهر به دلیل تنوع گیاهان دارویی منطقه ارسباران، از کیفیت بی‌نظیری برخوردار است.</p>
+    </div>
+    <div class="content-card">
+      <h3>🍞 نان یتیقات</h3>
+      <p>نان سنتی اهر که به عنوان اثر ملی ناملموس ثبت شده است.</p>
+    </div>
+    <div class="content-card">
+      <h3>🌰 گردو و بادام</h3>
+      <p>گردوی منطقه ارسباران از مرغوب‌ترین گردوهای کشور است.</p>
+    </div>
+    <div class="image-card"><img src="${IMG.handicraft}" alt="صنایع دستی"><p>گلیم، فرش و جاجیم اهر</p></div>
+    <div class="content-card">
+      <h3>🧵 صنایع دستی</h3>
+      <p>گلیم، فرش و جاجیم اهر از شهرت جهانی برخوردارند و حاصل هنر دست بانوان این خطه هستند.</p>
+    </div>
+    <div class="image-card"><img src="${IMG.souvenir1}" alt="سوغات اهر"><p>سوغات اهر</p></div>
+    <div style="text-align:center;margin:20px 0">
+      <button class="btn btn-primary btn-lg" onclick="startMatchingGame()">🎮 بازی وصل‌کردنی</button>
+    </div>`;
+  showScreen('lesson');
+  if(!S.badges.includes('start')) checkBadge('start','شروع سفر','اولین قدم را در قره‌داغ برداشتی!');
+}
+
+function startMatchingGame(){
+  const screen=document.getElementById('screen-quiz');
+  screen.querySelector('#quizContent').innerHTML=`
+    <div class="q-header">
+      <span>بازی وصل‌کردنی</span>
+      <span>تصویر ↔ نام</span>
+    </div>
+    <p class="q-text">تصویر را به نام صحیح آن وصل کنید</p>
+    <div class="match-grid">
+      <div class="match-col" id="imgCol">
+        <div class="match-item" data-key="handicraft"><img src="${IMG.handicraft}"><span>?</span></div>
+        <div class="match-item" data-key="souvenir"><img src="${IMG.souvenir2}"><span>?</span></div>
+        <div class="match-item" data-key="caravansarai"><img src="${IMG.caravansarai}"><span>?</span></div>
+        <div class="match-item" data-key="sheikh"><img src="${IMG.sheikh}"><span>?</span></div>
+      </div>
+      <div class="match-col" id="nameCol">
+        <div class="match-item" data-key="sheikh">مقبره شیخ شهاب‌الدین</div>
+        <div class="match-item" data-key="caravansarai">کاروانسرای گویجه بل</div>
+        <div class="match-item" data-key="souvenir">سوغات اهر</div>
+        <div class="match-item" data-key="handicraft">صنایع دستی اهر</div>
+      </div>
+    </div>
+    <div id="matchFeedback"></div>`;
+  showScreen('quiz');
+  let selImg=null,selName=null,matched=0;
+  const container=screen.querySelector('#quizContent');
+  container.querySelectorAll('#imgCol .match-item').forEach(el=>{
+    el.onclick=()=>{
+      if(el.classList.contains('matched'))return;
+      container.querySelectorAll('#imgCol .match-item').forEach(e=>e.classList.remove('selected'));
+      el.classList.add('selected');selImg=el;tryMatch();
+    };
+  });
+  container.querySelectorAll('#nameCol .match-item').forEach(el=>{
+    el.onclick=()=>{
+      if(el.classList.contains('matched'))return;
+      container.querySelectorAll('#nameCol .match-item').forEach(e=>e.classList.remove('selected'));
+      el.classList.add('selected');selName=el;tryMatch();
+    };
+  });
+  function tryMatch(){
+    if(!selImg||!selName)return;
+    if(selImg.dataset.key===selName.dataset.key){
+      selImg.classList.add('matched');selImg.classList.remove('selected');
+      selName.classList.add('matched');selName.classList.remove('selected');
+      selImg.querySelector('span').textContent=selName.textContent;
+      addScore(15,'match_'+matched);hearts(10);
+      document.getElementById('matchFeedback').innerHTML='<div class="feedback-box correct">✅ درست! +۱۵ امتیاز</div>';
+      matched++;selImg=null;selName=null;
+      if(matched===4){
+        S.productsDone=true;saveState();
+        checkBadge('products','استاد سوغات','همه محصولات اهر را شناختی!');
+        setTimeout(()=>{
+          document.getElementById('matchFeedback').innerHTML='<div class="feedback-box correct">🎉 همه را درست وصل کردی! برو به مرحله بعد</div>';
+          setTimeout(()=>startProductsQuiz(),1500);
+        },500);
+      }
+    } else {
+      sfxWrong();
+      document.getElementById('matchFeedback').innerHTML='<div class="feedback-box wrong">❌ اشتباه! دوباره تلاش کن</div>';
+      selImg.classList.remove('selected');selName.classList.remove('selected');
+      selImg=null;selName=null;
+    }
+  }
+}
+
+function startProductsQuiz(){
+  const questions=[
+    {q:"کدام نان سنتی اهر به عنوان اثر ملی ناملموس ثبت شده است؟",img:IMG.souvenir1,
+      opts:["نان بربری","نان یتیقات","نان سنگک","نان لواش"],ans:1,
+      exp:"نان یتیقات نان سنتی اهر است که ثبت ملی شده."},
+    {q:"گلیم، فرش و جاجیم اهر جزو کدام دسته هستند؟",img:IMG.handicraft,
+      opts:["محصولات کشاورزی","صنایع دستی","سوغات غذایی","آثار تاریخی"],ans:1,
+      exp:"این‌ها صنایع دستی معروف اهر هستند."},
+    {q:"عسل اهر به دلیل چه چیزی کیفیت بالایی دارد؟",img:IMG.souvenir2,
+      opts:["آب‌وهوای گرم","تنوع گیاهان دارویی ارسباران","خاک شور","باران زیاد"],ans:1,
+      exp:"تنوع گیاهان دارویی منطقه ارسباران باعث کیفیت بالای عسل شده است."}
+  ];
+  renderLessonQuiz(questions,'products');
+}
+
+/* HEROES LESSON */
+function startHeroesLesson(){
+  const screen=document.getElementById('screen-lesson');
+  screen.querySelector('#lessonContent').innerHTML=`
+    <div class="lesson-header">
+      <h2>🎖️ شهدا و افتخارات اهر</h2>
+      <p>یاد و خاطره بزرگان قره‌داغ</p>
+    </div>
+    <div class="content-card">
+      <h3>🎖️ شهدای گرانقدر</h3>
+      <p><b>شهید احسان غمی تازه‌کندی</b> -- از شهدای جنگ رمضان که در اداره برق اهر خدمت می‌کرد.</p>
+      <p><b>شهید رضا جباری لقمان</b> -- از شهدای مدافع امنیت.</p>
+    </div>
+    <div class="image-card"><img src="${IMG.farhadi}" alt="فرمانده سپاه اهر"><p>جناب فرهادی، فرمانده سپاه اهر</p></div>
+    <div class="content-card">
+      <h3>👤 چهره‌های افتخارآفرین</h3>
+      <p><b>جناب فرهادی</b> -- فرمانده سپاه شهرستان اهر، از افتخارات دفاع و امنیت منطقه.</p>
+      <p><b>قاسم‌خان اهری</b> -- از چهره‌های برجسته و خیر منطقه، در زمینه چشم‌پزشکی شهرت داشت.</p>
+      <p><b>شیخ شهاب‌الدین اهری</b> -- عارف بزرگ قرن هفتم هجری، زاده اهر.</p>
+    </div>
+    <div class="image-card"><img src="${IMG.sattar}" alt="ستارخان و باقرخان"><p>ستارخان و باقرخان اهری</p></div>
+    <div class="content-card">
+      <h3>⚔️ سرداران مشروطه</h3>
+      <p><b>ستارخان</b> و <b>باقرخان</b> از سرداران ملی نهضت مشروطه هستند که ریشه در منطقه ارسباران و اهر دارند.</p>
+    </div>
+    <div style="text-align:center;margin:20px 0">
+      <button class="btn btn-primary btn-lg" onclick="startHeroesQuiz()">🎮 آزمون افتخارات</button>
+    </div>`;
+  showScreen('lesson');
+}
+
+function startHeroesQuiz(){
+  const questions=[
+    {q:"کدام یک از شهدای شهرستان اهر است؟",img:IMG.shohada,
+      opts:["شهید عباس بابایی","شهید حسن باقری","شهید احسان غمی تازه‌کندی","شهید محمدحسین فهمیده"],ans:2,
+      exp:"شهید احسان غمی تازه‌کندی از شهدای اهر است."},
+    {q:"اسم فرمانده سپاه اهر کیست؟",img:IMG.farhadi,
+      opts:["سرهنگ فرهادی","سرهنگ محمدی","سرهنگ طه","سرهنگ سلامی"],ans:0,
+      exp:"سرهنگ فرهادی، فرمانده سپاه شهرستان اهر است."},
+    {q:"ستارخان و باقرخان از سرداران کدام نهضت هستند؟",img:IMG.sattar,
+      opts:["انقلاب اسلامی","نهضت مشروطه","جنبش تنباکو","نهضت ملی نفت"],ans:1,
+      exp:"این دو از سرداران ملی نهضت مشروطه هستند."},
+    {q:"قاسم‌خان اهری در چه زمینه‌ای شهرت داشت؟",img:IMG.ghasemKhan,
+      opts:["معماری","شعر و ادب","چشم‌پزشکی","نقاشی"],ans:2,
+      exp:"قاسم‌خان اهری در زمینه چشم‌پزشکی شهرت داشت."}
+  ];
+  renderLessonQuiz(questions,'heroes');
+}
+
+/* SHARED QUIZ RENDERER */
+let currentQuizData=null,currentQuizIdx=0,currentQuizKey='';
+
+function renderLessonQuiz(questions,key){
+  currentQuizData=questions;currentQuizIdx=0;currentQuizKey=key;
+  renderQuizQ();
+}
+function renderQuizQ(){
+  if(currentQuizIdx>=currentQuizData.length){
+    if(currentQuizKey==='products'){
+      S.productsDone=true;
+    } else {
+      S.heroesDone=true;
+      checkBadge('heroes','پاسدار یاد شهدا','یاد شهدا و افتخارات اهر را گرامی داشتی!');
+    }
+    saveState();
+    showModal(`<h3>🎉 مرحله تکمیل شد!</h3>
+      <p style="text-align:center;font-size:2rem">⭐</p>
+      <p>به نقشه اهر برگرد و مراحل بعدی را ادامه بده.</p>
+      <div class="modal-actions">
+        <button class="btn btn-primary" onclick="closeModal();startCity()">🗺️ نقشه اهر</button>
+        <button class="btn btn-outline" onclick="closeModal();goHome()">خانه</button>
+      </div>`);
+    fireConfetti();
+    return;
+  }
+  const q=currentQuizData[currentQuizIdx];
+  const screen=document.getElementById('screen-quiz');
+  screen.querySelector('#quizContent').innerHTML=`
+    <div class="q-header">
+      <span>آزمون ${currentQuizKey==='products'?'محصولات':'افتخارات'}</span>
+      <span>سوال ${currentQuizIdx+1} از ${currentQuizData.length}</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${(currentQuizIdx/currentQuizData.length)*100}%"></div></div>
+    <div class="q-text">${q.q}</div>
+    ${q.img?`<div class="image-card"><img src="${q.img}" alt=""></div>`:''}
+    <div class="options">${q.opts.map((o,i)=>
+      `<div class="option" onclick="answerLessonQuiz(${i},${q.ans},'${q.exp.replace(/'/g,"\\'")}',this)">
+        <span class="opt-letter">${['الف','ب','ج','د'][i]||i+1}</span>${o}</div>`).join('')}</div>
+    <div id="lessonQuizFeedback"></div>`;
+  showScreen('quiz');
+}
+function answerLessonQuiz(chosen,correct,exp,el){
+  const opts=el.parentElement.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  if(chosen===correct){
+    el.classList.add('correct');sfxCorrect();hearts(10);
+    document.getElementById('lessonQuizFeedback').innerHTML=`<div class="feedback-box correct">✅ ${exp}</div>`;
+    addScore(15,currentQuizKey+'_'+currentQuizIdx);
+  } else {
+    el.classList.add('wrong');sfxWrong();
+    opts[correct].classList.add('correct');
+    document.getElementById('lessonQuizFeedback').innerHTML=`<div class="feedback-box wrong">❌ ${exp}</div>`;
+    if(!S.badges.includes('trying')) checkBadge('trying','تلاشگر','تلاش کردی و یاد گرفتی!');
+  }
+  currentQuizIdx++;
+  setTimeout(()=>renderQuizQ(),2200);
+}
+
+/* CITY MAP */
+const CITY_STAGES = [
+  {id:'sheikh',icon:'🏛️',name:'مقبره شیخ شهاب‌الدین',
+    img:IMG.sheikh,
+    questions:[
+      {q:"آرامگاه کدام عارف بزرگ در اهر قرار دارد؟",
+        opts:["شیخ شهاب‌الدین اهری","بابا طاهر","مولانا","حافظ"],ans:0,
+        exp:"مقبره شیخ شهاب‌الدین اهری در اهر قرار دارد."},
+      {q:"شیخ شهاب‌الدین اهری در کدام قرن می‌زیست؟",
+        opts:["قرن چهارم","قرن پنجم","قرن ششم","قرن هفتم"],ans:3,
+        exp:"ایشان از عارفان قرن هفتم هجری است."}
+    ]},
+  {id:'house',icon:'🏠',name:'خانه قاسم‌خانی',
+    img:IMG.house,
+    questions:[
+      {q:"خانه تاریخی قاسم‌خانی در کدام شهر است؟",
+        opts:["تبریز","اهر","اردبیل","مراغه"],ans:1,
+        exp:"خانه قاسم‌خانی در اهر قرار دارد."},
+      {q:"خانه قاسم‌خانی از آثار کدام دوره است؟",
+        opts:["قاجار","صفوی","سلجوقی","ساسانی"],ans:0,
+        exp:"این خانه از آثار دوره قاجار است."}
+    ]},
+  {id:'caravansarai',icon:'🏔️',name:'کاروانسرای گویجه بل',
+    img:IMG.caravansarai,
+    questions:[
+      {q:"کاروانسرای گویجه بل در نزدیکی کدام شهر است؟",
+        opts:["اهر","تبریز","سراب","مراغه"],ans:0,
+        exp:"این کاروانسرا در نزدیکی اهر قرار دارد."},
+      {q:"کاروانسراها در گذشته چه کاربردی داشتند؟",
+        opts:["محل نگهداری گندم","استراحت کاروانیان","محل عبادت","قلعه نظامی"],ans:1,
+        exp:"کاروانسراها محل استراحت کاروانیان و مسافران بودند."}
+    ]},
+  {id:'forest',icon:'🌳',name:'جنگل ارسباران (فندقلو)',
+    img:IMG.forest,
+    questions:[
+      {q:"جنگل معروف اهر با درختان فندق چه نام دارد؟",
+        opts:["جنگل ابر","جنگل انداب (فندقلو)","جنگل هیرکانی","جنگل ارسباران"],ans:1,
+        exp:"جنگل فندقلو (انداب) معروف‌ترین جنگل اهر است."},
+      {q:"منطقه ارسباران از نظر تنوع زیستی چه ویژگی دارد؟",
+        opts:["بیابانی است","تنوع گیاهی و جانوری زیاد","تنها درخت کاج دارد","خالی از پوشش گیاهی است"],ans:1,
+        exp:"ارسباران یکی از غنی‌ترین مناطق زیستی ایران است."}
+    ]},
+  {id:'handicraft',icon:'🧵',name:'بازار صنایع دستی',
+    img:IMG.handicraft,
+    questions:[
+      {q:"کدام یک از صنایع دستی اهر است؟",
+        opts:["گلیم","فرش","جاجیم","همه موارد"],ans:3,
+        exp:"گلیم، فرش و جاجیم از صنایع دستی معروف اهر هستند."},
+      {q:"جاجیم چیست؟",
+        opts:["نوعی نان","نوعی فرش دست‌بافت","نوعی غذا","نوعی ابزار"],ans:1,
+        exp:"جاجیم نوعی زیرانداز و فرش دست‌بافت است."}
+    ]},
+  {id:'honey',icon:'🍯',name:'بازار سوغات',
+    img:IMG.souvenir2,
+    questions:[
+      {q:"عسل اهر به دلیل چه چیزی کیفیت بالایی دارد؟",
+        opts:["آب‌وهوای گرم","گیاهان دارویی ارسباران","خاک شور","آبیاری مصنوعی"],ans:1,
+        exp:"تنوع گیاهان دارویی ارسباران باعث کیفیت عسل شده است."},
+      {q:"کدام نان سنتی اهر ثبت ملی شده است؟",
+        opts:["بربری","سنگک","یتیقات","لواش"],ans:2,
+        exp:"نان یتیقات نان سنتی اهر ثبت ملی شده است."}
+    ]},
+  {id:'martyrs',icon:'🖼️',name:'یادمان شهدا',
+    img:IMG.shohada,
+    questions:[
+      {q:"کدام یک از شهدای اهر است؟",
+        opts:["شهید احسان غمی تازه‌کندی","شهید عباس بابایی","شهید حسن باقری","شهید فهمیده"],ans:0,
+        exp:"شهید احسان غمی تازه‌کندی از شهدای اهر است."},
+      {q:"شهید رضا جباری لقمان از کدام گروه شهدا است؟",
+        opts:["شهدای جنگ","شهدای مدافع امنیت","شهدای هسته‌ای","شهدای سلامت"],ans:1,
+        exp:"ایشان از شهدای مدافع امنیت است."}
+    ]},
+  {id:'figures',icon:'👤',name:'مشاهیر اهر',
+    img:IMG.sattar,
+    questions:[
+      {q:"اسم فرمانده سپاه اهر کیست؟",img:IMG.farhadi,
+        opts:["سرهنگ فرهادی","سرهنگ محمدی","سرهنگ طه","سرهنگ سلامی"],ans:0,
+        exp:"سرهنگ فرهادی، فرمانده سپاه شهرستان اهر است."},
+      {q:"ستارخان و باقرخان از سرداران کدام نهضت هستند؟",
+        opts:["مشروطه","انقلاب اسلامی","تنباکو","نفت"],ans:0,
+        exp:"این دو از سرداران نهضت مشروطه بودند."},
+      {q:"قاسم‌خان اهری در چه زمینه‌ای شهرت داشت؟",img:IMG.ghasemKhan,
+        opts:["شعر","معماری","چشم‌پزشکی","نقاشی"],ans:2,
+        exp:"قاسم‌خان اهری در زمینه چشم‌پزشکی شهرت داشت."}
+    ]},
+  {id:'dam',icon:'🏞️',name:'سد ستارخان',
+    img:IMG.dam,
+    questions:[
+      {q:"سد اهر (ستارخان) در نزدیکی کدام شهر است؟",
+        opts:["اهر","تبریز","مراغه","سراب"],ans:0,
+        exp:"سد ستارخان در نزدیکی اهر قرار دارد."},
+      {q:"سد ستارخان به نام چه کسی نامگذاری شده است؟",
+        opts:["ستارخان سردار ملی","یک پادشاه","یک شاعر","یک دانشمند"],ans:0,
+        exp:"این سد به نام ستارخان سردار ملی مشروطه نامگذاری شده است."}
+    ]}
+];
+
+let currentStageId=null, cityQIdx=0;
+
+function startCity(){
+  const grid=document.getElementById('cityGrid');
+  const done=Object.keys(S.cityStages).filter(k=>S.cityStages[k]&&S.cityStages[k].done).length;
+  document.getElementById('cityProgress').style.width=(done/CITY_STAGES.length*100)+'%';
+  grid.innerHTML=CITY_STAGES.map((st,i)=>{
+    const stData=S.cityStages[st.id];
+    const isDone=stData&&stData.done;
+    const isLocked=i>0&&!(S.cityStages[CITY_STAGES[i-1].id]&&S.cityStages[CITY_STAGES[i-1].id].done);
+    return `<div class="city-card ${isLocked?'locked':''}" onclick="${isLocked?'':`enterStage('${st.id}')`}">
+      <span class="cc-icon">${isDone?'✅':st.icon}</span>
+      <span class="cc-name">${st.name}</span>
+      <span class="cc-stars">${isDone?'⭐'.repeat(stData.stars||1):''}</span>
+      <span class="cc-status">${isDone?'تکمیل':isLocked?'قفل':'آماده'}</span>
+    </div>`;
+  }).join('');
+  if(!S.badges.includes('start')) checkBadge('start','شروع سفر','اولین قدم را در قره‌داغ برداشتی!');
+  showScreen('city');
+}
+
+function enterStage(id){
+  currentStageId=id;
+  cityQIdx=0;
+  renderCityQuestion();
+}
+
+function renderCityQuestion(){
+  if(cityQIdx>=CITY_STAGES.find(s=>s.id===currentStageId).questions.length){
+    finishCityStage();
+    return;
+  }
+  const st=CITY_STAGES.find(s=>s.id===currentStageId);
+  const q=st.questions[cityQIdx];
+  const screen=document.getElementById('screen-quiz');
+  screen.querySelector('#quizContent').innerHTML=`
+    <div class="q-header">
+      <span>${st.icon} ${st.name}</span>
+      <span>سوال ${cityQIdx+1} از ${st.questions.length}</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${(cityQIdx/st.questions.length)*100}%"></div></div>
+    ${st.img && !q.img ? `<div class="image-card"><img src="${st.img}" alt="${st.name}"><p>${st.name}</p></div>`:''}
+    ${q.img?`<div class="image-card"><img src="${q.img}" alt=""><p>${q.q}</p></div>`:''}
+    <div class="q-text">${q.q}</div>
+    <div class="options">${q.opts.map((o,i)=>
+      `<div class="option" onclick="answerCity(${i},${q.ans},'${q.exp.replace(/'/g,"\\'")}',this)">
+        <span class="opt-letter">${['الف','ب','ج','د'][i]||i+1}</span>${o}</div>`).join('')}</div>
+    <div id="cityFeedback"></div>`;
+  showScreen('quiz');
+}
+
+function answerCity(chosen,correct,exp,el){
+  const opts=el.parentElement.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  if(chosen===correct){
+    el.classList.add('correct');sfxCorrect();hearts(10);
+    document.getElementById('cityFeedback').innerHTML=`<div class="feedback-box correct">✅ ${exp}</div>`;
+    addScore(15,currentStageId+'_'+cityQIdx);
+  } else {
+    el.classList.add('wrong');sfxWrong();
+    opts[correct].classList.add('correct');
+    document.getElementById('cityFeedback').innerHTML=`<div class="feedback-box wrong">❌ ${exp}</div>`;
+  }
+  cityQIdx++;
+  setTimeout(()=>renderCityQuestion(),2200);
+}
+
+function finishCityStage(){
+  if(!S.cityStages[currentStageId]) S.cityStages[currentStageId]={};
+  S.cityStages[currentStageId].done=true;
+  S.cityStages[currentStageId].stars=1;
+  S.cityProgress=Object.keys(S.cityStages).filter(k=>S.cityStages[k].done).length;
+  saveState();
+  const allDone=CITY_STAGES.every(st=>S.cityStages[st.id]&&S.cityStages[st.id].done);
+  if(allDone) checkBadge('tourist','گردشگر کامل','همه مکان‌های اهر را دیدی!');
+  showModal(`<h3>🎉 مرحله تکمیل شد!</h3>
+    <p style="text-align:center;font-size:2rem">⭐</p>
+    <p>مکان بعدی باز شد!</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="closeModal();startCity()">بازگشت به نقشه</button>
+    </div>`);
+  fireConfetti();hearts(20);
+}
+
+/* FINAL EXAM */
+const FINAL_EXAM=[
+  {q:"آرامگاه کدام عارف در اهر است؟",opts:["شیخ شهاب‌الدین اهری","بابا طاهر","مولانا","حافظ"],ans:0,exp:"شیخ شهاب‌الدین اهری در اهر آرمیده است."},
+  {q:"خانه قاسم‌خانی در کدام شهر است؟",opts:["تبریز","اهر","مراغه","اردبیل"],ans:1,exp:"در اهر."},
+  {q:"کاروانسرای گویجه بل در نزدیکی کدام شهر است؟",opts:["اهر","تبریز","سراب","مراغه"],ans:0,exp:"نزدیک اهر."},
+  {q:"کدام یک از صنایع دستی اهر نیست؟",opts:["گلیم","فرش","جاجیم","میناکاری"],ans:3,exp:"میناکاری از صنایع دستی اصفهان است."},
+  {q:"نان سنتی اهر که ثبت ملی شده چه نام دارد؟",opts:["بربری","سنگک","یتیقات","لواش"],ans:2,exp:"نان یتیقات."},
+  {q:"عسل اهر به دلیل چه چیزی معروف است؟",opts:["آب گرم","گیاهان دارویی ارسباران","خاک شور","کود شیمیایی"],ans:1,exp:"گیاهان دارویی ارسباران."},
+  {q:"کدام یک از شهدای اهر است؟",opts:["شهید احسان غمی تازه‌کندی","شهید عباس بابایی","شهید حسن باقری","شهید فهمیده"],ans:0,exp:"شهید احسان غمی تازه‌کندی."},
+  {q:"شهید رضا جباری لقمان از کدام گروه است؟",opts:["شهدای جنگ","شهدای مدافع امنیت","شهدای هسته‌ای","شهدای سلامت"],ans:1,exp:"مدافع امنیت."},
+  {q:"قاسم‌خان اهری در چه زمینه‌ای شهرت داشت؟",opts:["شعر","معماری","چشم‌پزشکی","نقاشی"],ans:2,exp:"چشم‌پزشکی."},
+  {q:"ستارخان و باقرخان از سرداران کدام نهضت‌اند؟",opts:["مشروطه","انقلاب اسلامی","تنباکو","نفت"],ans:0,exp:"مشروطه."},
+  {q:"جنگل معروف اهر با فندق چه نام دارد؟",opts:["جنگل ابر","جنگل فندقلو","جنگل هیرکانی","جنگل ارسباران"],ans:1,exp:"فندقلو."},
+  {q:"شهر اهر در کدام استان است؟",opts:["آذربایجان غربی","آذربایجان شرقی","اردبیل","زنجان"],ans:1,exp:"آذربایجان شرقی."},
+  {q:"قره‌داغ به چه معناست؟",opts:["کوه سفید","کوه سیاه","کوه سرخ","کوه سبز"],ans:1,exp:"کوه سیاه."},
+  {q:"اهر به چه لقبی معروف است؟",opts:["قلب تپنده آذربایجان","شهر بادگیرها","نصف جهان","شهر شعر"],ans:0,exp:"قلب تپنده آذربایجان."},
+  {q:"اسم فرمانده سپاه اهر کیست؟",opts:["سرهنگ فرهادی","سرهنگ محمدی","سرهنگ طه","سرهنگ سلامی"],ans:0,exp:"سرهنگ فرهادی."},
+  {q:"کدام یک از مشاهیر اهر است؟",opts:["قاسم‌خان اهری","حافظ","سعدی","فردوسی"],ans:0,exp:"قاسم‌خان اهری."},
+  {q:"جاجیم چیست؟",opts:["نوعی نان","نوعی فرش دست‌بافت","نوعی غذا","نوعی ابزار"],ans:1,exp:"فرش دست‌بافت."},
+  {q:"کاروانسراها در گذشته چه کاربردی داشتند؟",opts:["محل نگهداری گندم","استراحت کاروانیان","محل عبادت","قلعه نظامی"],ans:1,exp:"استراحت کاروانیان."},
+  {q:"شیخ شهاب‌الدین اهری در کدام قرن می‌زیست؟",opts:["چهارم","پنجم","ششم","هفتم"],ans:3,exp:"قرن هفتم هجری."},
+  {q:"کدام یک از جاذبه‌های اهر نیست؟",opts:["مقبره شیخ شهاب‌الدین","جنگل فندقلو","کاروانسرای گویجه بل","تخت جمشید"],ans:3,exp:"تخت جمشید در فارس است."}
+];
+
+let finalIdx=0, finalAnswers=[];
+function startFinalExam(){
+  finalIdx=0; finalAnswers=[];
+  renderFinalQuestion();
+}
+function renderFinalQuestion(){
+  if(finalIdx>=FINAL_EXAM.length){ finishFinalExam(); return; }
+  const q=FINAL_EXAM[finalIdx];
+  const screen=document.getElementById('screen-final');
+  screen.querySelector('#finalContent').innerHTML=`
+    <div class="q-header">
+      <span>آزمون نهایی</span>
+      <span>سوال ${finalIdx+1} از ${FINAL_EXAM.length}</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" style="width:${(finalIdx/FINAL_EXAM.length)*100}%"></div></div>
+    <div class="q-text">${q.q}</div>
+    <div class="options">${q.opts.map((o,i)=>
+      `<div class="option" onclick="answerFinal(${i},${q.ans},'${q.exp.replace(/'/g,"\\'")}',this)">
+        <span class="opt-letter">${['الف','ب','ج','د'][i]||i+1}</span>${o}</div>`).join('')}</div>
+    <div id="finalFeedback"></div>`;
+  showScreen('final');
+}
+function answerFinal(chosen,correct,exp,el){
+  const opts=el.parentElement.querySelectorAll('.option');
+  opts.forEach(o=>o.classList.add('disabled'));
+  finalAnswers.push({chosen,correct});
+  if(chosen===correct){
+    el.classList.add('correct');sfxCorrect();hearts(8);
+    document.getElementById('finalFeedback').innerHTML=`<div class="feedback-box correct">✅ ${exp}</div>`;
+    addScore(20,'final_'+finalIdx);
+  } else {
+    el.classList.add('wrong');sfxWrong();
+    opts[correct].classList.add('correct');
+    document.getElementById('finalFeedback').innerHTML=`<div class="feedback-box wrong">❌ ${exp}</div>`;
+  }
+  finalIdx++;
+  setTimeout(()=>renderFinalQuestion(),2000);
+}
+function finishFinalExam(){
+  const correct=finalAnswers.filter(a=>a.chosen===a.correct).length;
+  const pct=Math.round((correct/FINAL_EXAM.length)*100);
+  S.finalDone=true; S.finalScore=pct;
+  saveState();
+  if(pct>=70) checkBadge('champion','قهرمان قره‌داغ','آزمون نهایی را با موفقیت گذراندی!');
+  const screen=document.getElementById('screen-result');
+  screen.querySelector('#resultContent').innerHTML=`
+    <div class="lesson-header"><h2>🏆 نتیجه آزمون نهایی</h2></div>
+    <div class="result-circle" style="--pct:${pct}%">
+      <span class="rc-val">${pct}%</span>
+      <span class="rc-label">درصد کل</span>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-card"><div class="dc-val">${correct}</div><div class="dc-label">صحیح</div></div>
+      <div class="dash-card"><div class="dc-val">${FINAL_EXAM.length-correct}</div><div class="dc-label">اشتباه</div></div>
+      <div class="dash-card"><div class="dc-val">${S.score}</div><div class="dc-label">امتیاز کل</div></div>
+    </div>
+    <div style="text-align:center;margin:16px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="goHome()">بازگشت به خانه</button>
+      <button class="btn btn-accent" onclick="startDashboard()">گزارش کامل</button>
+    </div>`;
+  showScreen('result');
+  if(pct>=70){ fireConfetti(); hearts(30); }
+}
+
+/* NOTEBOOK */
+const NOTEBOOK_QUESTIONS=[
+  "جالب‌ترین چیزی که از اهر یاد گرفتی چیست؟",
+  "کدام مکان اهر را دوست داری از نزدیک ببینی؟",
+  "درباره شهدای اهر چه فکری می‌کنی؟",
+  "اگر به اهر سفر کنی، چه سوغاتی می‌خری؟",
+  "چه چیزی از قره‌داغ در ذهنت ماند؟"
+];
+function startNotebook(){
+  const c=document.getElementById('notebookFields');
+  c.innerHTML=NOTEBOOK_QUESTIONS.map((q,i)=>
+    `<div class="notebook-field">
+      <label>${i+1}. ${q}</label>
+      <textarea id="nb_${i}" rows="3" placeholder="پاسخ خود را بنویس..."></textarea>
+    </div>`
+  ).join('');
+  try{
+    const saved=localStorage.getItem('qaradagh_notebook');
+    if(saved){ const d=JSON.parse(saved); d.forEach((v,i)=>{ const el=document.getElementById('nb_'+i); if(el) el.value=v; }); }
+  }catch(e){}
+  showScreen('notebook');
+}
+function saveNotebook(){
+  const answers=NOTEBOOK_QUESTIONS.map((_,i)=>{ const el=document.getElementById('nb_'+i); return el?el.value:''; });
+  try{ localStorage.setItem('qaradagh_notebook',JSON.stringify(answers)); showToast('✅ پاسخ‌ها ذخیره شد!'); }
+  catch(e){ showToast('❌ خطا در ذخیره‌سازی'); }
+}
+function clearNotebook(){
+  if(!confirm('آیا مطمئنی می‌خواهی همه پاسخ‌ها را پاک کنی؟'))return;
+  NOTEBOOK_QUESTIONS.forEach((_,i)=>{ const el=document.getElementById('nb_'+i); if(el) el.value=''; });
+  try{ localStorage.removeItem('qaradagh_notebook'); }catch(e){}
+  showToast('🗑️ پاک شدند');
+}
+
+/* DASHBOARD */
+function startDashboard(){
+  const cityDone=Object.keys(S.cityStages||{}).filter(k=>S.cityStages[k].done).length;
+  const screen=document.getElementById('screen-dashboard');
+  screen.querySelector('#dashboardContent').innerHTML=`
+    <div class="lesson-header"><h2>📊 گزارش پیشرفت</h2>
+    <p>${S.playerName?('بازیکن: '+S.playerName):''}</p></div>
+    <div class="dash-grid">
+      <div class="dash-card"><div class="dc-val">${S.score}</div><div class="dc-label">امتیاز کل</div></div>
+      <div class="dash-card"><div class="dc-val">${S.stars}</div><div class="dc-label">ستاره</div></div>
+      <div class="dash-card"><div class="dc-val">${S.badges.length}</div><div class="dc-label">نشان</div></div>
+      <div class="dash-card"><div class="dc-val">${cityDone}/${CITY_STAGES.length}</div><div class="dc-label">مکان‌های اهر</div></div>
+    </div>
+    <div class="content-card">
+      <h3>🍯 محصولات و سوغات</h3>
+      <p>وضعیت: ${S.productsDone?'✅ تکمیل شده':'⏳ در انتظار'}</p>
+    </div>
+    <div class="content-card">
+      <h3>🎖️ شهدا و افتخارات</h3>
+      <p>وضعیت: ${S.heroesDone?'✅ تکمیل شده':'⏳ در انتظار'}</p>
+    </div>
+    <div class="content-card">
+      <h3>📝 آزمون نهایی</h3>
+      <p>${S.finalDone?'نمره: '+S.finalScore+'%':'هنوز شرکت نکردی'}</p>
+    </div>
+    <div class="content-card">
+      <h3>🏅 نشان‌ها</h3>
+      <div class="badge-grid">${
+        [
+          {id:'start',icon:'🚀',name:'شروع سفر'},
+          {id:'products',icon:'🍯',name:'استاد سوغات'},
+          {id:'heroes',icon:'🎖️',name:'پاسدار شهدا'},
+          {id:'trying',icon:'💪',name:'تلاشگر'},
+          {id:'tourist',icon:'🗺️',name:'گردشگر کامل'},
+          {id:'champion',icon:'🏆',name:'قهرمان قره‌داغ'}
+        ].map(b=>`<div class="badge-item ${S.badges.includes(b.id)?'earned':'locked'}">
+          <span class="bi-icon">${b.icon}</span>
+          <span class="bi-name">${b.name}</span>
+        </div>`).join('')
+      }</div>
+    </div>
+    <div style="text-align:center;margin:16px 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="window.print()">🖨️ چاپ</button>
+      <button class="btn btn-outline" onclick="goHome()">بازگشت</button>
+      <button class="btn btn-warn btn-sm" onclick="confirmReset()">🔄 شروع مجدد</button>
+    </div>`;
+  showScreen('dashboard');
+}
+function confirmReset(){
+  if(confirm('آیا مطمئنی همه پیشرفت پاک شود؟')){
+    localStorage.removeItem('qaradagh_v1');
+    localStorage.removeItem('qaradagh_notebook');
+    location.reload();
+  }
+}
+
+/* INIT */
+loadState();
+</script>
+</body>
+</html>
