@@ -1,0 +1,62 @@
+name: Build APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Install image tool
+        run: sudo apt-get update && sudo apt-get install -y imagemagick
+      - name: Prepare game and download images
+        run: |
+          mkdir -p www/img
+          python3 - <<'PY'
+          import re, urllib.request
+          html = open('index.html', encoding='utf-8').read()
+          for url in set(re.findall(r'https://i\.supaimg\.com/[^"\'\s)]+', html)):
+              name = url.split('/')[-1]
+              req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})
+              with urllib.request.urlopen(req, timeout=60) as r:
+                  open('www/img/' + name, 'wb').write(r.read())
+              html = html.replace(url, 'img/' + name)
+          open('www/index.html', 'w', encoding='utf-8').write(html)
+          PY
+      - name: Create Android project
+        run: |
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npx cap init "قره‌داغ" ir.gharadagh.arasbaran --web-dir=www
+          npx cap add android
+      - name: Set app icon
+        run: |
+          ICON=$(ls icon.* Icon.* 2>/dev/null | head -n 1)
+          ICON=${ICON:-www/img/532ee2f9-ba1c-49ec-8c72-5a4aaa5be0d1.jpg}
+          RES=android/app/src/main/res
+          for d in mdpi:48:108 hdpi:72:162 xhdpi:96:216 xxhdpi:144:324 xxxhdpi:192:432; do
+            IFS=: read -r name s f <<< "$d"
+            for out in ic_launcher ic_launcher_round; do
+              convert "$ICON" -auto-orient -resize ${s}x${s}^ -gravity center -extent ${s}x${s} $RES/mipmap-$name/$out.png
+            done
+            i=$((f*5/6))
+            convert "$ICON" -auto-orient -resize ${i}x${i}^ -gravity center -extent ${i}x${i} -background '#0b3d2e' -extent ${f}x${f} $RES/mipmap-$name/ic_launcher_foreground.png
+          done
+          for s in $RES/drawable*/splash.png; do
+            size=$(identify -format '%wx%h' "$s")
+            convert -size $size xc:'#0b3d2e' \( "$ICON" -auto-orient -resize 50% -resize "$size>" -resize 200x200 \) -gravity center -composite "$s"
+          done
+      - name: Build
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gharadagh-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
